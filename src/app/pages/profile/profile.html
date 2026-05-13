@@ -1,0 +1,87 @@
+<div class="page-container container">
+  <div class="profile-layout">
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+      <mat-card class="user-card">
+        <div class="avatar-section">
+          <img src="https://i.pravatar.cc/150?u=john" alt="User Avatar" class="profile-avatar">
+          <button mat-mini-fab color="primary" class="edit-avatar">
+            <mat-icon>camera_alt</mat-icon>
+          </button>
+        </div>
+        <h2>John Doe</h2>
+        <p>Member since May 2026</p>
+      </mat-card>
+
+      <div class="profile-nav">
+        <button mat-button class="nav-item active"><mat-icon>person</mat-icon> Personal Info</button>
+        <button mat-button class="nav-item"><mat-icon>shopping_bag</mat-icon> My Orders</button>
+        <button mat-button class="nav-item"><mat-icon>favorite</mat-icon> Wishlist</button>
+        <button mat-button class="nav-item"><mat-icon>location_on</mat-icon> Addresses</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="profile-content">
+      <!-- Personal Info -->
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>Personal Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="profile-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="fullName">
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Email Address</mat-label>
+                <input matInput formControlName="email" type="email">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phone">
+              </mat-form-field>
+            </div>
+
+            <button mat-raised-button color="primary" type="submit" [disabled]="profileForm.invalid">
+              Save Changes
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Change Password -->
+      <mat-card class="form-card password-card">
+        <mat-card-header>
+          <mat-card-title>Change Password</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="profile-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Current Password</mat-label>
+              <input matInput formControlName="currentPassword" type="password">
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>New Password</mat-label>
+                <input matInput formControlName="newPassword" type="password">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Confirm Password</mat-label>
+                <input matInput formControlName="confirmPassword" type="password">
+              </mat-form-field>
+            </div>
+
+            <button mat-raised-button color="accent" type="submit" [disabled]="passwordForm.invalid">
+              Update Password
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

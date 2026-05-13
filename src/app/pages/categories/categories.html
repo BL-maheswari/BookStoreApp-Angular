@@ -1,0 +1,18 @@
+<div class="page-container container">
+  <div class="page-header">
+    <h1>All Categories</h1>
+    <p>Browse our extensive collection by your favorite genres.</p>
+  </div>
+
+  <div class="categories-grid">
+    <mat-card *ngFor="let cat of allCategories" class="category-card" matRipple routerLink="/books" [queryParams]="{category: cat.name}">
+      <mat-card-content class="card-content">
+        <div class="icon-container" [style.background-color]="cat.color + '20'">
+          <mat-icon [style.color]="cat.color">{{ cat.icon }}</mat-icon>
+        </div>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.description }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

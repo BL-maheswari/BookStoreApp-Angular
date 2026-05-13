@@ -1,0 +1,137 @@
+.page-container {
+  padding: 40px 20px;
+  background-color: var(--bg-color);
+  min-height: 80vh;
+}
+
+.profile-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.profile-sidebar {
+  flex: 1;
+  max-width: 300px;
+}
+
+.user-card {
+  text-align: center;
+  padding: 30px 20px;
+  margin-bottom: 20px;
+}
+
+.avatar-section {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #f0f0f0;
+  object-fit: cover;
+}
+
+.edit-avatar {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  transform: translate(20%, 0);
+}
+
+.user-card h2 {
+  margin: 0 0 5px 0;
+  font-weight: 800;
+}
+
+.user-card p {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.nav-item {
+  justify-content: flex-start;
+  padding: 15px 20px;
+  border-radius: 0;
+  color: #555;
+  font-weight: 600;
+}
+
+.nav-item mat-icon {
+  margin-right: 15px;
+}
+
+.nav-item.active {
+  background-color: rgba(63, 81, 181, 0.05);
+  color: var(--primary-color);
+  border-left: 4px solid var(--primary-color);
+}
+
+.profile-content {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-card {
+  padding: 10px;
+}
+
+.mat-mdc-card-header {
+  padding-bottom: 15px !important;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row mat-form-field {
+  flex: 1;
+}
+
+.password-card {
+  border-top: 4px solid var(--accent-color);
+}
+
+@media (max-width: 768px) {
+  .profile-layout {
+    flex-direction: column;
+  }
+  
+  .profile-sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

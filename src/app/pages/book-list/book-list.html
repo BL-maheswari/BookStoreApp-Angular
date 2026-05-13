@@ -1,0 +1,51 @@
+<div class="page-container">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="filters-sidebar">
+      <div class="sidebar-header">
+        <h3>Categories</h3>
+      </div>
+      <mat-selection-list [multiple]="false">
+        <mat-list-option *ngFor="let cat of categories" 
+                         [selected]="selectedCategory === cat"
+                         (click)="filterByCategory(cat)">
+          {{ cat }}
+        </mat-list-option>
+      </mat-selection-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <div class="content-header">
+        <div class="title-section">
+          <h1>{{ selectedCategory }}</h1>
+          <p>{{ filteredBooks.length }} books found</p>
+        </div>
+        
+        <div class="sort-section">
+          <mat-form-field appearance="outline">
+            <mat-label>Sort By</mat-label>
+            <mat-select value="relevance">
+              <mat-option value="relevance">Relevance</mat-option>
+              <mat-option value="priceLow">Price: Low to High</mat-option>
+              <mat-option value="priceHigh">Price: High to Low</mat-option>
+              <mat-option value="rating">Top Rated</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="books-grid">
+        <div *ngFor="let book of filteredBooks" class="grid-item">
+          <app-book-card [book]="book"></app-book-card>
+        </div>
+      </div>
+
+      <div *ngIf="filteredBooks.length === 0" class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <h2>No books found in this category</h2>
+        <button mat-stroked-button color="primary" (click)="filterByCategory('All Books')">
+          Clear Filters
+        </button>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

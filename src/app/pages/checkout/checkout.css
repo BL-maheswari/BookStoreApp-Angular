@@ -1,0 +1,141 @@
+.page-container {
+  padding: 40px 20px;
+  background-color: var(--bg-color);
+  min-height: 80vh;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.checkout-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.forms-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-card {
+  padding: 10px;
+}
+
+.mat-mdc-card-header {
+  padding-bottom: 15px !important;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 15px;
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: 50%;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row mat-form-field {
+  flex: 1;
+}
+
+.delivery-card {
+  margin-top: 20px;
+}
+
+.delivery-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.delivery-option {
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.delivery-option.mat-mdc-radio-checked {
+  border-color: var(--primary-color);
+  background-color: rgba(63, 81, 181, 0.05);
+}
+
+.option-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 400px; /* Ensure content doesn't squash */
+}
+
+.summary-section {
+  flex: 1;
+  position: sticky;
+  top: 100px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.total-row {
+  margin-top: 15px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.proceed-btn {
+  width: 100%;
+  margin-top: 20px;
+  height: 50px;
+  font-size: 1.1rem;
+  border-radius: 25px;
+}
+
+.terms {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 20px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout {
+    flex-direction: column;
+  }
+  
+  .summary-section {
+    width: 100%;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .option-content {
+    min-width: unset;
+  }
+}

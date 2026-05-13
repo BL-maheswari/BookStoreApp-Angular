@@ -1,0 +1,30 @@
+import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { BookList } from './pages/book-list/book-list';
+import { BookDetails } from './pages/book-details/book-details';
+import { Categories } from './pages/categories/categories';
+import { Wishlist } from './pages/wishlist/wishlist';
+import { Cart } from './pages/cart/cart';
+import { Checkout } from './pages/checkout/checkout';
+import { Payment } from './pages/payment/payment';
+import { Orders } from './pages/orders/orders';
+import { Address } from './pages/address/address';
+import { Login } from './pages/login/login';
+import { Registration } from './pages/registration/registration';
+import { OrderSuccess } from './pages/order-success/order-success';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'books', component: BookList },
+  { path: 'book/:id', component: BookDetails },
+  { path: 'categories', component: Categories },
+  { path: 'wishlist', component: Wishlist },
+  { path: 'cart', component: Cart },
+  { path: 'checkout', component: Checkout },
+  { path: 'payment', component: Payment },
+  { path: 'orders', component: Orders },
+  { path: 'address', component: Address },
+  { path: 'login', component: Login },
+  { path: 'register', component: Registration },
+  { path: 'success', component: OrderSuccess }
+];

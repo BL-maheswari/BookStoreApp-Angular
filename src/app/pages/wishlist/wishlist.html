@@ -1,0 +1,42 @@
+<div class="page-container container">
+  <div class="page-header">
+    <h1>My Wishlist</h1>
+    <p>{{ wishlistItems.length }} books in your wishlist</p>
+  </div>
+
+  <div *ngIf="wishlistItems.length > 0; else emptyWishlist" class="wishlist-grid">
+    <mat-card *ngFor="let book of wishlistItems" class="wishlist-card">
+      <div class="card-layout">
+        <div class="image-wrapper" [routerLink]="['/book', book.id]">
+          <img [src]="book.image" alt="Book Cover" class="book-img">
+        </div>
+        
+        <div class="details-wrapper">
+          <div class="info">
+            <h3 [routerLink]="['/book', book.id]">{{ book.title }}</h3>
+            <p class="author">by {{ book.author }}</p>
+            <p class="price">{{ book.price | currency }}</p>
+          </div>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" class="move-btn" (click)="moveToCart(book)">
+              <mat-icon>shopping_cart</mat-icon> Move to Cart
+            </button>
+            <button mat-icon-button color="warn" (click)="removeFromWishlist(book)" matTooltip="Remove">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <ng-template #emptyWishlist>
+    <div class="empty-state">
+      <mat-icon class="heart-icon">favorite_border</mat-icon>
+      <h2>Your wishlist is empty</h2>
+      <p>Save books you love to your wishlist and they'll appear here.</p>
+      <a mat-raised-button color="primary" routerLink="/books">Explore Books</a>
+    </div>
+  </ng-template>
+</div>

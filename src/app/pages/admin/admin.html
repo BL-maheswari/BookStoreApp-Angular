@@ -1,0 +1,91 @@
+<div class="page-container container">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your bookstore inventory and orders.</p>
+  </div>
+
+  <div class="admin-layout">
+    <!-- Add Book Form -->
+    <mat-card class="add-book-card">
+      <mat-card-header>
+        <mat-card-title>Add New Book</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="bookForm" (ngSubmit)="onAddBook()" class="admin-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Book Title</mat-label>
+            <input matInput formControlName="title">
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Author</mat-label>
+            <input matInput formControlName="author">
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Price</mat-label>
+              <input matInput type="number" formControlName="price">
+              <span matPrefix>$&nbsp;</span>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Category</mat-label>
+              <input matInput formControlName="category">
+            </mat-form-field>
+          </div>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="bookForm.invalid">
+            <mat-icon>add</mat-icon> Add Book
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Books Table -->
+    <mat-card class="inventory-card">
+      <mat-card-header>
+        <mat-card-title>Inventory Management</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <table mat-table [dataSource]="books" class="full-width">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> ID </th>
+            <td mat-cell *matCellDef="let book"> {{book.id}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef> Title </th>
+            <td mat-cell *matCellDef="let book"> {{book.title}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="author">
+            <th mat-header-cell *matHeaderCellDef> Author </th>
+            <td mat-cell *matCellDef="let book"> {{book.author}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef> Price </th>
+            <td mat-cell *matCellDef="let book"> {{book.price | currency}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef> Category </th>
+            <td mat-cell *matCellDef="let book"> {{book.category}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let book">
+              <button mat-icon-button color="primary" matTooltip="Edit"><mat-icon>edit</mat-icon></button>
+              <button mat-icon-button color="warn" (click)="onDeleteBook(book.id)" matTooltip="Delete"><mat-icon>delete</mat-icon></button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *mat-header-row.headerRowDef="displayedColumns"></tr>
+          <tr mat-row *mat-row.rowDef="let book; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

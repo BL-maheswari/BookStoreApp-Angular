@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #3f51b5; /* Indigo */
+  --accent-color: #e91e63; /* Pink */
+  --bg-color: #f8f9fa;
+  --text-color: #333333;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --footer-bg: #1a1a2e;
+  --footer-text: #e0e0e0;
+  --card-bg: #ffffff;
+  --transition: all 0.3s ease;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  scroll-behavior: smooth;
+}
+
+/* Base link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Material overrides */
+.mat-mdc-card {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+  transition: var(--transition) !important;
+}
+
+.mat-mdc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

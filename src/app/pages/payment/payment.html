@@ -1,0 +1,87 @@
+<div class="page-container container">
+  <div class="page-header">
+    <h1>Payment Method</h1>
+  </div>
+
+  <div class="payment-layout">
+    <!-- Left: Methods -->
+    <div class="methods-section">
+      <mat-card class="payment-card">
+        <mat-card-header>
+          <mat-card-title>Choose Payment Method</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-radio-group [(ngModel)]="selectedMethod" class="method-group">
+            <div class="method-option">
+              <mat-radio-button value="card">Credit / Debit Card</mat-radio-button>
+              <div class="card-icons">
+                <mat-icon>credit_card</mat-icon>
+              </div>
+            </div>
+
+            <!-- Card Form (conditional) -->
+            <form [formGroup]="paymentForm" *ngIf="selectedMethod === 'card'" class="card-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Card Number</mat-label>
+                <input matInput formControlName="cardNumber" placeholder="16 digit number">
+                <mat-error *ngIf="paymentForm.get('cardNumber')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="paymentForm.get('cardNumber')?.hasError('pattern')">Invalid card number</mat-error>
+              </mat-form-field>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Expiry (MM/YY)</mat-label>
+                  <input matInput formControlName="expiry" placeholder="08/25">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>CVV</mat-label>
+                  <input matInput formControlName="cvv" type="password" maxlength="3">
+                </mat-form-field>
+              </div>
+            </form>
+
+            <mat-divider></mat-divider>
+
+            <div class="method-option">
+              <mat-radio-button value="upi">UPI Payment</mat-radio-button>
+              <div class="upi-info" *ngIf="selectedMethod === 'upi'">
+                <p>You will be redirected to your UPI app to complete the payment.</p>
+              </div>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="method-option">
+              <mat-radio-button value="cod">Cash on Delivery</mat-radio-button>
+            </div>
+          </mat-radio-group>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Right: Final Action -->
+    <div class="action-section">
+      <mat-card class="action-card">
+        <mat-card-header>
+          <mat-card-title>Order Summary</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="summary-row total-row">
+            <span>Total Payable</span>
+            <span>$81.98</span>
+          </div>
+          
+          <button mat-raised-button color="primary" class="pay-btn" (click)="onPay()" 
+                  [disabled]="selectedMethod === 'card' && paymentForm.invalid">
+            Pay & Confirm Order
+          </button>
+          
+          <div class="secure-info">
+            <mat-icon>verified_user</mat-icon>
+            <span>Secure 256-bit SSL Encrypted Payment</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

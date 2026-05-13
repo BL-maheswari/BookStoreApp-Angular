@@ -1,0 +1,228 @@
+.home-container {
+  overflow-x: hidden;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.bg-light {
+  background-color: #f8f9fa;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  color: #222;
+}
+
+.text-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.view-all {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, rgba(63, 81, 181, 0.05) 0%, rgba(233, 30, 99, 0.05) 100%);
+  padding: 120px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  color: #222;
+}
+
+.highlight {
+  color: var(--primary-color);
+}
+
+.hero p {
+  font-size: 1.4rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cta-btn {
+  height: 60px;
+  padding: 0 40px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+}
+
+.secondary-btn {
+  height: 60px;
+  padding: 0 40px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+}
+
+/* Category Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.category-card {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid #eee;
+  border-bottom: 4px solid transparent;
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border-bottom-width: 4px;
+}
+
+.category-card mat-icon {
+  font-size: 48px;
+  height: 48px;
+  width: 48px;
+  margin-bottom: 15px;
+}
+
+.category-card h3 {
+  margin: 0;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Books Grid */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+/* Testimonials */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  padding: 20px;
+  border-radius: 16px !important;
+  border: 1px solid #eee;
+}
+
+.quote-icon {
+  color: var(--primary-color);
+  opacity: 0.2;
+  margin-bottom: -10px;
+}
+
+.quote-icon mat-icon {
+  font-size: 40px;
+  height: 40px;
+  width: 40px;
+}
+
+.testimonial-card .text {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.name {
+  font-weight: 700;
+  color: #222;
+}
+
+/* Newsletter */
+.newsletter {
+  background: var(--primary-color);
+  color: white;
+  text-align: center;
+}
+
+.newsletter h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.newsletter p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.subscribe-box {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.subscribe-box input {
+  flex: 1;
+  padding: 0 20px;
+  border-radius: 25px;
+  border: none;
+  height: 50px;
+  font-size: 1rem;
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+  }
+  
+  .subscribe-box {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,110 @@
+<div class="page-container container" *ngIf="book">
+  <div class="breadcrumb">
+    <a routerLink="/books">Books</a> / <span>{{ book.category }}</span> / {{ book.title }}
+  </div>
+
+  <div class="details-layout">
+    <!-- Left: Image -->
+    <div class="image-section">
+      <div class="image-card">
+        <img [src]="book.image" [alt]="book.title">
+      </div>
+    </div>
+
+    <!-- Right: Info -->
+    <div class="info-section">
+      <mat-chip-set>
+        <mat-chip class="category-chip">{{ book.category }}</mat-chip>
+      </mat-chip-set>
+      
+      <h1 class="title">{{ book.title }}</h1>
+      <p class="author">by <span>{{ book.author }}</span></p>
+
+      <div class="rating-section">
+        <div class="stars">
+          <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                    [class.filled]="star <= book.rating">star</mat-icon>
+        </div>
+        <span class="reviews">{{ book.reviews }} Customer Reviews</span>
+      </div>
+
+      <div class="price-tag">
+        {{ book.price | currency }}
+      </div>
+
+      <p class="description">
+        {{ book.description }}
+      </p>
+
+      <mat-divider></mat-divider>
+
+      <div class="meta-info">
+        <div class="meta-item">
+          <strong>Publisher:</strong> {{ book.publisher }}
+        </div>
+        <div class="meta-item">
+          <strong>ISBN:</strong> {{ book.isbn }}
+        </div>
+        <div class="meta-item">
+          <strong>Pages:</strong> {{ book.pages }} pages
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="quantity-selector">
+          <button mat-icon-button><mat-icon>remove</mat-icon></button>
+          <span>1</span>
+          <button mat-icon-button><mat-icon>add</mat-icon></button>
+        </div>
+        
+        <button mat-raised-button color="primary" class="add-btn" (click)="addToCart()">
+          <mat-icon>shopping_cart</mat-icon> Add to Cart
+        </button>
+        
+        <button mat-stroked-button color="warn" class="wishlist-btn">
+          <mat-icon>favorite_border</mat-icon>
+        </button>
+      </div>
+  <!-- Reviews Section -->
+  <div class="reviews-section">
+    <mat-divider></mat-divider>
+    <div class="section-header">
+      <h2>Customer Reviews</h2>
+    </div>
+
+    <!-- Review Form -->
+    <mat-card class="add-review-card">
+      <h3>Write a Review</h3>
+      <div class="rating-selector">
+        <span>Your Rating:</span>
+        <button mat-icon-button *ngFor="let star of [1,2,3,4,5]" 
+                (click)="newReview.rating = star"
+                [color]="star <= newReview.rating ? 'accent' : ''">
+          <mat-icon>{{ star <= newReview.rating ? 'star' : 'star_border' }}</mat-icon>
+        </button>
+      </div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Your Comment</mat-label>
+        <textarea matInput [(ngModel)]="newReview.comment" placeholder="Tell us what you think..."></textarea>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="submitReview()" [disabled]="!newReview.comment.trim()">
+        Submit Review
+      </button>
+    </mat-card>
+
+    <!-- Review List -->
+    <div class="reviews-list">
+      <div *ngFor="let r of mockReviews" class="review-item">
+        <div class="review-header">
+          <strong>{{ r.user }}</strong>
+          <span class="date">{{ r.date | date:'mediumDate' }}</span>
+        </div>
+        <div class="stars">
+          <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                    [class.filled]="star <= r.rating">star</mat-icon>
+        </div>
+        <p class="comment">{{ r.comment }}</p>
+      </div>
+    </div>
+  </div>
+</div>

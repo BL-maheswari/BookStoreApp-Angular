@@ -1,0 +1,75 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content container">
+      <h1>Discover Your Next <span class="highlight">Great Adventure</span></h1>
+      <p>Browse thousands of books across hundreds of genres. From timeless classics to the latest bestsellers.</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="accent" routerLink="/books" class="cta-btn">Browse Catalog</button>
+        <button mat-stroked-button color="primary" routerLink="/categories" class="secondary-btn">View Categories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="categories container section">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <a routerLink="/categories" class="view-all">View All</a>
+    </div>
+    <div class="category-grid">
+      <div *ngFor="let cat of featuredCategories" 
+           class="category-card" 
+           [style.border-color]="cat.color"
+           [routerLink]="['/books']" 
+           [queryParams]="{category: cat.name}">
+        <mat-icon [style.color]="cat.color">{{ cat.icon }}</mat-icon>
+        <h3>{{ cat.name }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Books -->
+  <section class="featured-books section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Books</h2>
+        <a routerLink="/books" class="view-all">See More</a>
+      </div>
+      <div class="books-grid">
+        <app-book-card *ngFor="let book of featuredBooks" [book]="book"></app-book-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials container section">
+    <div class="section-header text-center">
+      <h2>What Our Readers Say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <mat-card *ngFor="let t of testimonials" class="testimonial-card">
+        <mat-card-content>
+          <div class="quote-icon"><mat-icon>format_quote</mat-icon></div>
+          <p class="text">{{ t.text }}</p>
+          <div class="user-info">
+            <img [src]="t.avatar" [alt]="t.name" class="avatar">
+            <span class="name">{{ t.name }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter section">
+    <div class="container newsletter-content">
+      <h2>Join Our Newsletter</h2>
+      <p>Stay updated with the latest releases, exclusive offers, and reading tips.</p>
+      <div class="subscribe-box">
+        <input type="email" placeholder="Your email address">
+        <button mat-raised-button color="accent">Subscribe</button>
+      </div>
+    </div>
+  </section>
+</div>

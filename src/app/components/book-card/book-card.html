@@ -1,0 +1,32 @@
+<mat-card class="book-card" *ngIf="book">
+  <div class="image-wrapper" [routerLink]="['/book', book.id]">
+    <img mat-card-image [src]="book.image" alt="Book cover">
+    <div class="overlay">
+      <button mat-mini-fab color="accent" class="quick-view-btn" matTooltip="Quick View">
+        <mat-icon>visibility</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-card-content class="card-content" [routerLink]="['/book', book.id]">
+    <div class="category-badge">{{ book.category }}</div>
+    <h3 class="title" [matTooltip]="book.title">{{ book.title }}</h3>
+    <p class="author">by {{ book.author }}</p>
+    
+    <div class="rating">
+      <mat-icon *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= book.rating">star</mat-icon>
+      <span class="reviews">({{ book.reviews }})</span>
+    </div>
+    
+    <p class="price">{{ book.price | currency }}</p>
+  </mat-card-content>
+
+  <mat-card-actions class="card-actions">
+    <button mat-icon-button color="warn" matTooltip="Add to Wishlist" (click)="onToggleWishlist($event)">
+      <mat-icon>{{ isInWishlist() ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+    <button mat-flat-button color="primary" class="add-to-cart-btn" (click)="onAddToCart($event)">
+      <mat-icon>add_shopping_cart</mat-icon> Add
+    </button>
+  </mat-card-actions>
+</mat-card>

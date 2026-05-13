@@ -1,0 +1,34 @@
+<div class="page-container container">
+  <mat-card class="success-card">
+    <mat-card-content class="content">
+      <div class="success-icon-container">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      
+      <h1>Order Placed Successfully!</h1>
+      <p class="message">
+        Thank you for your purchase. We've sent a confirmation email to your registered address.
+      </p>
+
+      <div class="order-details">
+        <div class="detail-row">
+          <span>Order ID:</span>
+          <strong>{{ orderId }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Estimated Delivery:</span>
+          <strong>3-5 Business Days</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" routerLink="/books" class="action-btn">
+          Continue Shopping
+        </button>
+        <button mat-stroked-button color="primary" routerLink="/orders" class="action-btn">
+          View My Orders
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,121 @@
+.page-container {
+  padding: 40px 20px;
+  background-color: var(--bg-color);
+  min-height: 80vh;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.payment-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.methods-section {
+  flex: 2;
+}
+
+.payment-card {
+  padding: 10px;
+}
+
+.method-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.method-option {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-icons {
+  color: var(--primary-color);
+  opacity: 0.6;
+}
+
+.card-form {
+  padding: 0 40px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.upi-info {
+  margin-left: 40px;
+  padding: 10px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.action-section {
+  flex: 1;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.total-row {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  padding-top: 10px;
+}
+
+.pay-btn {
+  width: 100%;
+  height: 50px;
+  font-size: 1.1rem;
+  border-radius: 25px;
+  margin-top: 20px;
+}
+
+.secure-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #2e7d32;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .payment-layout {
+    flex-direction: column;
+  }
+  
+  .action-section {
+    width: 100%;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .card-form {
+    padding: 0 20px 20px 20px;
+  }
+}
